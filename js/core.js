@@ -177,7 +177,7 @@ Core.start=()=>{
     msg.className='amsg';msg.textContent='';btn.disabled=true;
     try{
       if(signUp){
-        const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});
+        const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:window.SS_AUTH_REDIRECT||location.origin+location.pathname}});
         if(error)throw error;
         if(!data.session){msg.className='amsg ok';msg.textContent='Check your email to confirm your account, then sign in here.';}
         else closeAuth();

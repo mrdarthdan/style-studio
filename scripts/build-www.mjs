@@ -34,6 +34,6 @@ swap('<link rel="stylesheet" href="css/style.css">',
   '<link rel="stylesheet" href="css/style.css">\n<link rel="stylesheet" href="native/app.css">');
 swap('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>',
   '<script src="vendor/capacitor.js"></script>\n<script src="vendor/speech-recognition.js"></script>\n' +
-  '<script src="native/speech.js"></script>\n<script src="vendor/supabase.js"></script>');
+  '<script src="native/speech.js"></script>\n<script src="vendor/supabase.js"></script>\n<script src="native/auth.js"></script>');
 writeFileSync(p, s);
 console.log("www/ is ready");

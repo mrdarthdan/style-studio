@@ -43,6 +43,8 @@ jobs:
           plutil -replace NSSpeechRecognitionUsageDescription -string "Style Studio turns what you say into story words when you tap Talk in Story Maker." "$plist"
           plutil -replace CFBundleDisplayName -string "Style Studio" "$plist"
           plutil -replace ITSAppUsesNonExemptEncryption -bool NO "$plist"
+          # Lets Google sign-in and email confirmation links come back to the app.
+          plutil -replace CFBundleURLTypes -json '[{"CFBundleURLName":"com.crowder.stylestudio.auth","CFBundleURLSchemes":["com.crowder.stylestudio"]}]' "$plist"
           plutil -p "$plist" | grep -E "NSMicrophone|NSSpeech|CFBundleDisplayName|ITSAppUses|UIDeviceFamily" || true
           for k in NSMicrophoneUsageDescription NSSpeechRecognitionUsageDescription; do
             plutil -extract $k raw "$plist" >/dev/null || { echo "::error::Info.plist has no $k."; exit 1; }

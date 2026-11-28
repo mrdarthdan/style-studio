@@ -61,6 +61,8 @@ jobs:
           plutil -replace NSSpeechRecognitionUsageDescription -string "Style Studio turns what you say into story words when you tap Talk in Story Maker." "$plist"
           plutil -replace CFBundleDisplayName -string "Style Studio" "$plist"
           plutil -replace ITSAppUsesNonExemptEncryption -bool NO "$plist"
+          # Lets Google sign-in and email confirmation links come back to the app.
+          plutil -replace CFBundleURLTypes -json '[{"CFBundleURLName":"com.crowder.stylestudio.auth","CFBundleURLSchemes":["com.crowder.stylestudio"]}]' "$plist"
           # Version from package.json; build number goes up with every run.
           plutil -replace CFBundleShortVersionString -string "$(node -p "require('./package.json').version")" "$plist"
           plutil -replace CFBundleVersion -string "${{ github.run_number }}" "$plist"
@@ -109,6 +111,8 @@ jobs:
           if /usr/libexec/PlistBuddy -c 'Print :ProvisionedDevices' app.plist >/dev/null 2>&1; then
             echo "::error::The profile is an Ad Hoc/Development profile. Make an 'App Store Connect' distribution profile."; exit 1
           fi
+          /usr/libexec/PlistBuddy -c 'Print :Entitlements:com.apple.developer.applesignin' app.plist >/dev/null 2>&1 \
+            || { echo "::error::The profile doesn't include Sign in with Apple. Turn on 'Sign In with Apple' for the com.crowder.stylestudio App ID, then edit the profile, save, download it again and update IOS_PROFILE_APP_BASE64."; exit 1; }
           echo "Profile OK: $(/usr/libexec/PlistBuddy -c 'Print :Name' app.plist)"
 
       - name: Sign and package the .ipa
@@ -130,6 +134,7 @@ jobs:
             <key>com.apple.developer.team-identifier</key><string>$TEAM_ID</string>
             <key>get-task-allow</key><false/>
             <key>beta-reports-active</key><true/>
+            <key>com.apple.developer.applesignin</key><array><string>Default</string></array>
           </dict></plist>
           EOF
           plutil -lint "$S/app.entitlements"
