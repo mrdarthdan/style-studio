@@ -1,0 +1,8 @@
+/* native/app.css — iPhone/iPad app only (added by scripts/build-www.mjs). */
+/* Keep clear of the notch, rounded corners and home indicator. */
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+/* Google sign-in needs a web page to come back to; email sign-in works in the app. */
+#gBtn,#gBtn + .or{display:none !important}
+/* No text selection or callout menus while playing. */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text}

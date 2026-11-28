@@ -74,3 +74,16 @@ alter table public.stylestudio_looks enable row level security;
 A trigger caps each account at 100 saved looks. When someone signs in, any looks saved on that device move into their account. To point the game at a different project, change `SB_URL` and `SB_KEY` (the publishable key) in `index.html`.
 
 Serve the folder with any static web server to play locally (e.g. `npx serve .`).
+
+## iPhone and iPad app
+
+The same files, wrapped with [Capacitor](https://capacitorjs.com/) and built by GitHub Actions. Every push to `main` runs **Actions → Build iOS app**, which makes an unsigned `StyleStudio.ipa` (in the run's artifacts, kept 30 days). Install it with AltStore or Sideloadly using your Apple Developer account; the install lasts a year. It runs as a real app, so Guided Access works the way it does for any app.
+
+What's different in the app:
+
+- **Works offline.** supabase-js and the Fredoka font are built in (`scripts/build-www.mjs` swaps them in for the CDN copies), and saves stay on the device as on the web. Signing in still needs a connection.
+- **🎤 Talk in Story Maker** uses Apple's speech recognition through `@capacitor-community/speech-recognition`. `native/speech.js` gives Story Maker the same `SpeechRecognition` it uses in the browser, so `js/story.js` is unchanged. iOS asks once for the microphone and speech recognition.
+- **Google sign-in is hidden**, because it needs a web page to return to; email sign-in works (`native/app.css`).
+- The page doesn't zoom, keeps clear of the notch and home indicator, and doesn't offer text selection outside text boxes.
+
+The web version is unchanged: everything app-only lives in `native/` and is added only to the app's copy of the page.
